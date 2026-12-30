@@ -1,0 +1,136 @@
+{
+  "name": "Realdetector AI Refund & Claim Acceptance Gate",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "realdetector-claim-gate",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "webhook-claim-in",
+      "name": "Incoming Claim Webhook (Shopify / Gorgias / Zendesk)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.realdetector.ai/api/v1/agent/verify",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{ $env.REALDETECTOR_API_KEY }}"
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": "claim-{{ $json.body.ticket_id || $json.body.order_id }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"preset\": \"commerce_claim\",\n  \"media_type\": \"image\",\n  \"evidence_url\": \"{{ $json.body.evidence_url }}\",\n  \"claim_context\": \"{{ $json.body.claim_context || 'Customer submitted damaged item photo for refund' }}\",\n  \"options\": {\n    \"check_prompt_injection\": true,\n    \"zero_retention\": true\n  }\n}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "http-realdetector-verify",
+      "name": "Realdetector Acceptance Gate",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.decision }}",
+                    "rightValue": "ALLOW",
+                    "operator": { "type": "string", "operation": "equals" }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "ALLOW"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.decision }}",
+                    "rightValue": "HOLD_FOR_PROOF",
+                    "operator": { "type": "string", "operation": "equals" }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "HOLD_FOR_PROOF"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "id": "switch-decision",
+      "name": "Route on Deterministic Decision",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [780, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const d = $input.first().json;\nreturn [{ json: { status: 'approved', receiptUrl: d.attestation?.verifyUrl, riskScore: d.riskScore, message: 'Verified authentic by Realdetector. Safe to auto-approve refund.' } }];"
+      },
+      "id": "code-allow",
+      "name": "Auto-Approve Refund + Log Receipt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1080, 140]
+    },
+    {
+      "parameters": {
+        "jsCode": "const d = $input.first().json;\nreturn [{ json: { status: 'hold_for_proof', receiptUrl: d.attestation?.verifyUrl, riskScore: d.riskScore, replyToCustomer: d.recommendedAction?.suggestedMessage } }];"
+      },
+      "id": "code-hold",
+      "name": "Request 3s Live Video Proof",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1080, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const d = $input.first().json;\nreturn [{ json: { status: 'blocked', receiptUrl: d.attestation?.verifyUrl, riskScore: d.riskScore, signals: d.signals, message: 'High-risk synthetic edit or prompt injection blocked. Escalated to fraud team.' } }];"
+      },
+      "id": "code-reject",
+      "name": "Block & Escalate Fraud Ticket",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1080, 460]
+    }
+  ],
+  "connections": {
+    "Incoming Claim Webhook (Shopify / Gorgias / Zendesk)": {
+      "main": [[{ "node": "Realdetector Acceptance Gate", "type": "main", "index": 0 }]]
+    },
+    "Realdetector Acceptance Gate": {
+      "main": [[{ "node": "Route on Deterministic Decision", "type": "main", "index": 0 }]]
+    },
+    "Route on Deterministic Decision": {
+      "main": [
+        [{ "node": "Auto-Approve Refund + Log Receipt", "type": "main", "index": 0 }],
+        [{ "node": "Request 3s Live Video Proof", "type": "main", "index": 0 }],
+        [{ "node": "Block & Escalate Fraud Ticket", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

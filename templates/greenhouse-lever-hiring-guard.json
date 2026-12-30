@@ -1,0 +1,28 @@
+{
+  "name": "Realdetector Hiring & KYC Identity Guard (Greenhouse / Lever / Ashby / Workday)",
+  "version": "2.1.0",
+  "docs": "https://realdetector.ai/agents",
+  "openapi": "https://realdetector.ai/openapi.json",
+  "endpoint": {
+    "method": "POST",
+    "url": "https://api.realdetector.ai/api/v1/agent/integrations/hiring-kyc",
+    "headers": {
+      "Authorization": "Bearer {{REALDETECTOR_API_KEY}}",
+      "Idempotency-Key": "hr-{{candidate.id}}-{{interview.stage}}",
+      "Content-Type": "application/json"
+    },
+    "payload_template": {
+      "ats_platform": "greenhouse",
+      "candidate_id": "{{candidate.id}}",
+      "stage": "{{interview.stage}}",
+      "media_type": "video",
+      "media_url": "{{recording.https_url}}",
+      "policy_id": "{{OPTIONAL_CUSTOM_POLICY_SLUG}}"
+    }
+  },
+  "automation_routing": {
+    "CLEAR_TO_PROCEED": "Tag candidate with response.atsTags and archive response.receiptUrl on interview scorecard.",
+    "REQUIRE_LIVE_CHALLENGE": "Surface response.liveChallengePrompt privately to the interviewer before advancing candidate.",
+    "FLAG_FOR_SECURITY": "Pause offer workflow, attach response.recruiterNote + response.receiptUrl, and escalate to Talent Security."
+  }
+}

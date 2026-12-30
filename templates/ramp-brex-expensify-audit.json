@@ -1,0 +1,29 @@
+{
+  "name": "Realdetector Finance & Expense Audit Connector (Ramp / Brex / Expensify / NetSuite)",
+  "version": "2.1.0",
+  "docs": "https://realdetector.ai/agents",
+  "openapi": "https://realdetector.ai/openapi.json",
+  "endpoint": {
+    "method": "POST",
+    "url": "https://api.realdetector.ai/api/v1/agent/integrations/finance-expense",
+    "headers": {
+      "Authorization": "Bearer {{REALDETECTOR_API_KEY}}",
+      "Idempotency-Key": "fin-{{expense.id}}",
+      "Content-Type": "application/json"
+    },
+    "payload_template": {
+      "erp_platform": "ramp",
+      "expense_id": "{{expense.id}}",
+      "merchant": "{{expense.merchant_name}}",
+      "amount_usd": "{{expense.amount}}",
+      "policy_id": "{{OPTIONAL_CUSTOM_POLICY_SLUG}}",
+      "receipt_url": "{{expense.receipt_image_https_url}}",
+      "invoice_text": "{{expense.ocr_extracted_text}}"
+    }
+  },
+  "automation_routing": {
+    "AUTO_REIMBURSE": "Approve expense automatically and attach response.receiptUrl to ERP audit trail.",
+    "HOLD_FOR_ORIGINAL_PDF": "Hold payout and notify employee with response.employeeReply requesting original merchant PDF.",
+    "BLOCK_AND_AUDIT": "Freeze reimbursement, apply response.accountingFlags, and route response.auditMemo + response.receiptUrl to Finance Compliance."
+  }
+}

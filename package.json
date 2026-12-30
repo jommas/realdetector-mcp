@@ -1,0 +1,28 @@
+{
+  "name": "realdetector-mcp",
+  "version": "2.1.1",
+  "description": "Official Realdetector MCP bridge, SDK examples, vertical industry connectors, and agent skill for 4-modal AI forensics, prompt-injection firewall, and Ed25519 receipts.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "realdetector-mcp": "./bin/realdetector-mcp.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-agents",
+    "deepfake-detection",
+    "prompt-injection",
+    "ed25519",
+    "realdetector",
+    "fraud-detection"
+  ],
+  "homepage": "https://realdetector.ai/agents",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jommas/realdetector-mcp.git"
+  }
+}

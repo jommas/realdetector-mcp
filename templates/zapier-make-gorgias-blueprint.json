@@ -1,0 +1,42 @@
+{
+  "name": "Realdetector Zapier / Make / Gorgias Webhook Blueprint",
+  "version": "1.0.0",
+  "docs": "https://realdetector.ai/agents",
+  "endpoint": {
+    "method": "POST",
+    "url": "https://api.realdetector.ai/api/v1/agent/verify",
+    "headers": {
+      "Authorization": "Bearer {{REALDETECTOR_API_KEY}}",
+      "Idempotency-Key": "{{ticket_or_submission_id}}",
+      "Content-Type": "application/json"
+    },
+    "body_presets": {
+      "ecommerce_refund_photo": {
+        "preset": "commerce_claim",
+        "media_type": "image",
+        "evidence_url": "{{customer_attachment_https_url}}",
+        "claim_context": "Customer refund claim photo on order {{order_number}}",
+        "options": { "check_prompt_injection": true, "zero_retention": true }
+      },
+      "expense_invoice_audit": {
+        "preset": "financial_document",
+        "media_type": "image",
+        "evidence_url": "{{receipt_image_https_url}}",
+        "claim_context": "Employee expense reimbursement submission",
+        "options": { "check_prompt_injection": true, "zero_retention": true }
+      },
+      "creator_ugc_deliverable": {
+        "preset": "content_delivery",
+        "media_type": "text",
+        "text_content": "{{creator_submitted_copy}}",
+        "claim_context": "Paid creator deliverable QA prior to payout",
+        "options": { "check_prompt_injection": true, "zero_retention": true }
+      }
+    }
+  },
+  "decision_routing": {
+    "ALLOW": "Proceed automatically and archive attestation.verifyUrl on the ticket or payout ledger.",
+    "HOLD_FOR_PROOF": "Pause payout/refund and reply using recommendedAction.suggestedMessage.",
+    "REJECT": "Block automated execution, quarantine submission, and link attestation.verifyUrl for chargeback/dispute evidence."
+  }
+}

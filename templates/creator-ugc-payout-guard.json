@@ -1,0 +1,29 @@
+{
+  "name": "Realdetector Creator UGC & Deliverable Payout QA (Upwork / Fiverr / Aspire / Modash)",
+  "version": "2.1.0",
+  "docs": "https://realdetector.ai/agents",
+  "openapi": "https://realdetector.ai/openapi.json",
+  "endpoint": {
+    "method": "POST",
+    "url": "https://api.realdetector.ai/api/v1/agent/integrations/creator-ugc",
+    "headers": {
+      "Authorization": "Bearer {{REALDETECTOR_API_KEY}}",
+      "Idempotency-Key": "ugc-{{deliverable.id}}",
+      "Content-Type": "application/json"
+    },
+    "payload_template": {
+      "marketplace": "upwork",
+      "deliverable_id": "{{deliverable.id}}",
+      "milestone_id": "{{milestone.id}}",
+      "media_type": "document",
+      "deliverable_url": "{{deliverable.https_url}}",
+      "deliverable_text": "{{OPTIONAL_TEXT_UP_TO_30000_CHARS}}",
+      "policy_id": "{{OPTIONAL_CUSTOM_POLICY_SLUG}}"
+    }
+  },
+  "automation_routing": {
+    "RELEASE_MILESTONE": "Release creator milestone payout and record response.receiptUrl.",
+    "REQUEST_RAW_FILES": "Pause payout and send response.creatorMessage requesting camera RAW or revision proof.",
+    "REJECT_SYNTHETIC_DELIVERABLE": "Hold escrow, apply response.qaTags, and attach response.payoutMemo + response.receiptUrl."
+  }
+}

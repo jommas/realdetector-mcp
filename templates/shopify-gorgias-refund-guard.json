@@ -1,0 +1,50 @@
+{
+  "name": "Realdetector Shopify Flow + Gorgias / Zendesk Refund Fraud Guard",
+  "version": "2.0.0",
+  "docs": "https://realdetector.ai/agents",
+  "openapi": "https://realdetector.ai/openapi.json",
+  "endpoint": {
+    "method": "POST",
+    "url": "https://api.realdetector.ai/api/v1/agent/integrations/ecommerce-claim",
+    "headers": {
+      "Authorization": "Bearer {{REALDETECTOR_API_KEY}}",
+      "Idempotency-Key": "claim-{{ticket.id}}",
+      "Content-Type": "application/json"
+    },
+    "payload_template": {
+      "platform": "gorgias",
+      "ticket_id": "{{ticket.id}}",
+      "order_id": "{{order.name}}",
+      "claim_amount_usd": "{{order.total_price}}",
+      "policy_id": "{{OPTIONAL_CUSTOM_POLICY_SLUG}}",
+      "attachment_url": "{{ticket.last_message.attachments[0].url}}",
+      "customer_message": "{{ticket.last_message.body_text}}"
+    }
+  },
+  "response_automation_rules": [
+    {
+      "when": "response.refundGate == 'AUTO_APPROVE'",
+      "actions": [
+        "Apply ticket tags from response.suggestedTags",
+        "Post internal note from response.internalNote",
+        "Proceed with automated Shopify refund and archive response.receiptUrl on order metafield"
+      ]
+    },
+    {
+      "when": "response.refundGate == 'HOLD_FOR_PROOF'",
+      "actions": [
+        "Pause automated refund",
+        "Apply ticket tags from response.suggestedTags",
+        "Send customer reply from response.customerReply requesting a 3-second continuous video with handwritten order number"
+      ]
+    },
+    {
+      "when": "response.refundGate == 'BLOCK_AND_ESCALATE'",
+      "actions": [
+        "Block automated refund immediately",
+        "Apply ticket tags from response.suggestedTags",
+        "Assign to Fraud & Chargeback Queue with response.receiptUrl attached as cryptographic dispute proof"
+      ]
+    }
+  ]
+}

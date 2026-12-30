@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.realdetector/mcp",
+  "title": "Realdetector — Reality Verification & Acceptance MCP",
+  "description": "4-modal AI forensics, prompt-injection firewall, policy verdicts & Ed25519 receipts for agents.",
+  "version": "2.1.1",
+  "websiteUrl": "https://realdetector.ai/agents",
+  "repository": {
+    "url": "https://github.com/jommas/realdetector-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.realdetector.ai",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer API key (rl_live_...). Free tier available at https://realdetector.ai/agents.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
