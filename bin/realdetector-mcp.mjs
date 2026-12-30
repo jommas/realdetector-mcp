@@ -19,7 +19,9 @@ const rl = readline.createInterface({
   crlfDelay: Infinity,
 });
 
-rl.on('line', async (line) => {
+let queue = Promise.resolve();
+
+async function handleLine(line) {
   const trimmed = line.trim();
   if (!trimmed) return;
   let parsed;
@@ -61,4 +63,8 @@ rl.on('line', async (line) => {
       );
     }
   }
+}
+
+rl.on('line', (line) => {
+  queue = queue.then(() => handleLine(line));
 });
