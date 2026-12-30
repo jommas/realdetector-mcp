@@ -1,6 +1,7 @@
 # Realdetector MCP — Reality Verification & Prompt-Injection Firewall for AI Agents
 
 [![Realdetector MCP connector](https://glama.ai/mcp/connectors/ai.realdetector/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/ai.realdetector/mcp)
+[![jommas/realdetector-mcp MCP server](https://glama.ai/mcp/servers/jommas/realdetector-mcp/badges/score.svg)](https://glama.ai/mcp/servers/jommas/realdetector-mcp)
 [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-ai.realdetector%2Fmcp-1d4ed8)](https://registry.modelcontextprotocol.io/v0/servers?search=realdetector)
 [![Streamable HTTP MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP%202025--03--26-10b981)](https://mcp.realdetector.ai)
 [![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1-0f172a)](https://realdetector.ai/openapi.json)
