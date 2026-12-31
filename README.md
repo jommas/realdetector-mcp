@@ -1,5 +1,6 @@
 # Realdetector MCP — Reality Verification & Prompt-Injection Firewall for AI Agents
 
+[![Add to Claude](https://img.shields.io/badge/Add_to-Claude-D97757?logo=claude&logoColor=white)](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Realdetector&connectorUrl=https%3A%2F%2Fmcp.realdetector.ai)
 [![Realdetector MCP connector](https://glama.ai/mcp/connectors/ai.realdetector/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/ai.realdetector/mcp)
 [![jommas/realdetector-mcp MCP server](https://glama.ai/mcp/servers/jommas/realdetector-mcp/badges/score.svg)](https://glama.ai/mcp/servers/jommas/realdetector-mcp)
 [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-ai.realdetector%2Fmcp-1d4ed8)](https://registry.modelcontextprotocol.io/v0/servers?search=realdetector)
