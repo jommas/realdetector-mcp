@@ -7,6 +7,8 @@
 [![Streamable HTTP MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP%202025--03--26-10b981)](https://mcp.realdetector.ai)
 [![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1-0f172a)](https://realdetector.ai/openapi.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-slate)](LICENSE)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-jommas-realdetector-mcp-abe0174d/badge.svg)](https://www.tensorblock.co/mcp/servers/github-jommas-realdetector-mcp-abe0174d)
+
 
 **Verify reality before humans or AI agents act.**
 
