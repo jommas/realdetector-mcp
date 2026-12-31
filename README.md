@@ -2,7 +2,6 @@
 
 [![Realdetector MCP connector](https://glama.ai/mcp/connectors/ai.realdetector/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/ai.realdetector/mcp)
 [![jommas/realdetector-mcp MCP server](https://glama.ai/mcp/servers/jommas/realdetector-mcp/badges/score.svg)](https://glama.ai/mcp/servers/jommas/realdetector-mcp)
-[![npm version](https://img.shields.io/npm/v/realdetector-mcp?color=cb3837)](https://www.npmjs.com/package/realdetector-mcp)
 [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-ai.realdetector%2Fmcp-1d4ed8)](https://registry.modelcontextprotocol.io/v0/servers?search=realdetector)
 [![Streamable HTTP MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP%202025--03--26-10b981)](https://mcp.realdetector.ai)
 [![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1-0f172a)](https://realdetector.ai/openapi.json)
@@ -48,7 +47,7 @@ Browse all 9 Realdetector MCP tools, inspect our **Grade A** tool definition qua
   "mcpServers": {
     "realdetector": {
       "command": "npx",
-      "args": ["-y", "realdetector-mcp"],
+      "args": ["-y", "github:jommas/realdetector-mcp"],
       "env": {
         "REALDETECTOR_API_KEY": "rl_live_YOUR_API_KEY"
       }
