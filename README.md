@@ -101,6 +101,7 @@ Every verification returns a compact Ed25519 JWS token bound to the evidence SHA
 ## Links & Discovery
 
 - **Platform & Live 4-Pillar Sandbox:** https://realdetector.ai/agents
+- **Chrome Web Store Extension (v1.1.1 Live):** https://chromewebstore.google.com/detail/bjfdohgcnpahhaekjbieeflnmljifmcc
 - **Free Online Forensics Tools:** [AI Face-Swap Detector](https://realdetector.ai/face-swap-detector) · [Video Deepfake Detection](https://realdetector.ai/deepfake-video-detector) · [Audio Deepfake Detector](https://realdetector.ai/ai-voice-detector) · [AI Paper Detector & AI Paper Scanner](https://realdetector.ai/ai-paper-detector) · [Deepfake Video Detector Chrome Extension](https://realdetector.ai/chrome-extension)
 - **OpenAPI 3.1 Spec:** https://realdetector.ai/openapi.json
 - **Machine Docs:** https://realdetector.ai/llms.txt · https://realdetector.ai/llms-full.txt
